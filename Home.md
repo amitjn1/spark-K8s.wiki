@@ -1,0 +1,58 @@
+Welcome to the spark-K8s wiki!
+
+Following is a step by step process to run Spark on local Kubernetes cluster on your machine. 
+Software required:
+- Docker Desktop
+- minikube (requires VirtualBox)
+- Kubectl
+
+Clone the official Spark repository [here](https://github.com/apache/spark)
+
+Allow service account default:default access namespace default
+
+`    $ kubectl create clusterrolebinding default --clusterrole=edit --serviceaccount=default:default --namespace=default`
+
+Other accounts(not sure they are really necessary)
+
+    $ kubectl create serviceaccount spark
+    $ kubectl create clusterrolebinding spark-role --clusterrole=edit  --serviceaccount=default:spark --namespace=default
+
+Start MiniKube
+
+`$ minikube start`
+
+Build image in minikube with tag "testing"
+
+`    $ ./bin/docker-image-tool.sh -m -t testing build`
+
+Check image created in minikube
+first switch to minikube docker env
+
+    $ eval $(minikube docker-env)
+
+list images in minikube
+
+    $ docker image ls
+
+find IP address of the Kubectl (K8s) master
+
+    $ kubectl cluster-info
+
+
+Command to execute SparkPi program in cluster mode (replace <ip> and <port> with the K8s master address)
+
+    $ ./bin/spark-submit \
+    --master k8s://https://<ip>:<port> \
+    --deploy-mode cluster \
+    --name spark-pi \
+    --class org.apache.spark.examples.SparkPi \
+    --conf spark.executor.instances=2 \
+    --conf spark.kubernetes.container.image=spark:testing \
+    --conf spark.kubernetes.authenticate.driver.serviceAccountName=default \
+    local:///opt/spark/examples/jars/spark-examples_2.12-3.1.0-SNAPSHOT.jar
+
+This starts a spark driver pod and 2 executor pods. You can list these pods by command
+
+    $ kubectl get pods
+
+Depending on how fast and when you run this command. This will show you all 3 pods or just the executor pod.
