@@ -84,8 +84,31 @@ Run in client mode
     --conf spark.kubernetes.namespace=spark
 
 
+        20/05/09 23:55:21 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+        Using Spark's default log4j profile: org/apache/spark/log4j-defaults.properties
+        Setting default log level to "WARN".
+        To adjust logging level use sc.setLogLevel(newLevel). For SparkR, use setLogLevel(newLevel).
+        Spark context Web UI available at http://192.168.2.52:4040
+        Spark context available as 'sc' (master = k8s://https://192.168.99.107:8443, app id = spark-application-1589082929068).
+        Spark session available as 'spark'.
+        Welcome to
+            ____              __
+            / __/__  ___ _____/ /__
+            _\ \/ _ \/ _ `/ __/  '_/
+        /___/ .__/\_,_/_/ /_/\_\   version 3.1.0-SNAPSHOT
+            /_/
+                
+        Using Scala version 2.12.10 (OpenJDK 64-Bit Server VM, Java 1.8.0_242)
+        Type in expressions to have them evaluated.
+        Type :help for more information.
+
+
+
     $ kubectl get pods -l spark-app-selector=spark-application-1589082929068 -n spark
 
     $ kubectl logs -l spark-app-selector=spark-application-1589082929068 -n spark
+
+Also, the spark UI is available:
+http://<Spark IP>:4040/jobs/
 
 
