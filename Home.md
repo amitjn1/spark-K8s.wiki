@@ -10,7 +10,7 @@ Clone the official Spark repository [here](https://github.com/apache/spark)
 
 Allow service account default:default access namespace default
 
-`    $ kubectl create clusterrolebinding default --clusterrole=edit --serviceaccount=default:default --namespace=default`
+    $ kubectl create clusterrolebinding default --clusterrole=edit --serviceaccount=default:default --namespace=default
 
 Other accounts(not sure they are really necessary)
 
@@ -56,3 +56,12 @@ This starts a spark driver pod and 2 executor pods. You can list these pods by c
     $ kubectl get pods
 
 Depending on how fast and when you run this command. This will show you all 3 pods or just the executor pod.
+
+Also, since everything executes so fast that using port forwarding to show Spark UI likely wont succeed.
+
+    kubectl port-forward <insert spark driver pod name> 4040:4040
+
+You can still check whether the program succeeded from the driver log
+
+    kubectl logs <insert spark driver pod name> | grep "Pi is roughly"
+
