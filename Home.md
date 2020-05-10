@@ -70,4 +70,22 @@ You can still check whether the program succeeded from the driver log
 
     kubectl logs <insert spark driver pod name> | grep "Pi is roughly"
 
+Now run this in interactive client Mode
+Run in client mode
+
+    $ ./bin/spark-shell \
+    --master k8s://https://<ip>:<port> \
+    --deploy-mode client \
+    --name spark-shell \
+    --driver-memory 512M \
+    --executor-memory 512M \
+    --conf spark.executor.instances=2 \
+    --conf spark.kubernetes.container.image=spark:testing \
+    --conf spark.kubernetes.namespace=spark
+
+
+    $ kubectl get pods -l spark-app-selector=spark-application-1589082929068 -n spark
+
+    $ kubectl logs -l spark-app-selector=spark-application-1589082929068 -n spark
+
 
