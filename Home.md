@@ -57,6 +57,11 @@ This starts a spark driver pod and 2 executor pods. You can list these pods by c
 
 Depending on how fast and when you run this command. This will show you all 3 pods or just the executor pod.
 
+    NAME                               READY   STATUS      RESTARTS   AGE
+    spark-pi-32388471fcaf99a1-exec-1   1/1     Running     0          4s
+    spark-pi-32388471fcaf99a1-exec-2   1/1     Running     0          4s
+    spark-pi-64cdbd71fcaf8253-driver   1/1     Running     0          10s
+
 Also, since everything executes so fast that using port forwarding to show Spark UI likely wont succeed.
 
     kubectl port-forward <insert spark driver pod name> 4040:4040
@@ -64,4 +69,5 @@ Also, since everything executes so fast that using port forwarding to show Spark
 You can still check whether the program succeeded from the driver log
 
     kubectl logs <insert spark driver pod name> | grep "Pi is roughly"
+
 
